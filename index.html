@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Evaluación Diagnóstica Inicial - LIX Promoción</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      padding: 45px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h1 {
+      color: #12355b;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #177e89;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 16px 38px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #12355b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0b2745;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .nota {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <h1>EVALUACIÓN DIAGNÓSTICA INICIAL</h1>
+
+  <h2>LIX PROMOCIÓN</h2>
+
+  <p>
+    Presione el botón para ingresar a su evaluación.
+  </p>
+
+  <p>
+    Una vez iniciada, lea cuidadosamente las instrucciones
+    y responda de forma individual.
+  </p>
+
+  <button id="boton" onclick="iniciarEvaluacion()">
+    INICIAR EVALUACIÓN
+  </button>
+
+  <div class="nota">
+    Policía Nacional Civil<br>
+    Subdirección General de Estudios y Doctrina
+  </div>
+
+</div>
+
+<script>
+
+function iniciarEvaluacion() {
+
+  const boton = document.getElementById("boton");
+
+  // Evita clics repetidos accidentales.
+  boton.disabled = true;
+  boton.innerText = "INGRESANDO...";
+
+  const formularios = [
+    "https://forms.cloud.microsoft/e/padkJsvXzH",
+    "https://forms.cloud.microsoft/e/eaWzq7JDPT",
+    "https://forms.cloud.microsoft/e/Ctqb1eWcLd"
+  ];
+
+  const numeroAleatorio =
+    Math.floor(Math.random() * formularios.length);
+
+  window.location.href =
+    formularios[numeroAleatorio];
+}
+
+</script>
+
+</body>
+</html>
